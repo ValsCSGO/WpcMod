@@ -1,10 +1,10 @@
 package net.wapic.wpcmod.util.render
 
-import com.mojang.blaze3d.buffers.GpuBufferSlice
-import com.mojang.blaze3d.pipeline.RenderPipeline
-import com.mojang.blaze3d.systems.RenderPass
 import com.mojang.blaze3d.systems.RenderSystem
 import com.mojang.blaze3d.vertex.VertexConsumer
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice
+import com.mojang.renderpearl.api.commands.RenderPass
+import com.mojang.renderpearl.api.pipeline.RenderPipeline
 import net.minecraft.client.gui.render.TextureSetup
 import net.minecraft.client.renderer.StagedVertexBuffer
 import net.minecraft.client.renderer.rendertype.RenderType
@@ -84,23 +84,23 @@ object WpcModRenderer {
 	private fun draw(draw: Draw, renderPass: RenderPass) {
 		val executeInfo: StagedVertexBuffer.ExecuteInfo = vertexBuffer.getExecuteInfo(draw.draw) ?: return
 
-		renderPass.setPipeline(draw.pipeline)
+		renderPass.setPipeline(RenderSystem.getCompiledPipeline(draw.pipeline))
 		renderPass.setUniform("DynamicTransforms", setupDynamicTransforms(draw.alphaModifier))
 
 		draw.textureSetup.texure0?.let {
-			renderPass.bindTexture("Sampler0", it, draw.textureSetup.sampler0)
+			renderPass.setUniform("Sampler0", it, draw.textureSetup.sampler0)
 		}
 
 		draw.textureSetup.texure1?.let {
-			renderPass.bindTexture("Sampler1", it, draw.textureSetup.sampler1)
+			renderPass.setUniform("Sampler1", it, draw.textureSetup.sampler1)
 		}
 
 		draw.textureSetup.texure2?.let {
-			renderPass.bindTexture("Sampler2", it, draw.textureSetup.sampler2)
+			renderPass.setUniform("Sampler2", it, draw.textureSetup.sampler2)
 		}
 
 		renderPass.setVertexBuffer(0, executeInfo.vertexBuffer.slice())
-		renderPass.setIndexBuffer(executeInfo.indexBuffer, executeInfo.indexType)
+		renderPass.setIndexBuffer(executeInfo.indexBuffer(), executeInfo.indexType)
 
 		renderPass.drawIndexed(executeInfo.indexCount, 1, executeInfo.firstIndex, executeInfo.baseVertex, 0)
 	}

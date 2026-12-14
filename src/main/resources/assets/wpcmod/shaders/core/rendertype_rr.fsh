@@ -1,13 +1,20 @@
 #version 150
+#extension GL_ARB_separate_shader_objects : require
 
-#moj_import <minecraft:dynamictransforms.glsl>
+#include <minecraft:dynamictransforms.glsl>
 
-in vec2 texCoord0;
-in vec2 widthHeight;
-in vec4 roundness;
-in vec4 vertexColor;
+#ifdef VULKAN
+#define ATTR_LOCATION(n) layout(location = n)
+#else
+#define ATTR_LOCATION(n)
+#endif
 
-out vec4 fragColor;
+ATTR_LOCATION(0) in vec2 texCoord0;
+ATTR_LOCATION(1) in vec2 widthHeight;
+ATTR_LOCATION(2) in vec4 roundness;
+ATTR_LOCATION(3) in vec4 vertexColor;
+
+layout(location = 0) out vec4 fragColor;
 
 float sdRoundBox( vec2 p, vec2 b, vec4 r )
 {

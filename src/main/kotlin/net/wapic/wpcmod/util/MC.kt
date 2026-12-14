@@ -17,7 +17,7 @@ import net.minecraft.world.inventory.ContainerInput
 import net.minecraft.world.item.ItemStack
 import net.wapic.wpcmod.features.general.Freecam
 import net.wapic.wpcmod.mixin.accessors.MinecraftAccessor
-import org.lwjgl.glfw.GLFW
+import com.mojang.blaze3d.platform.InputConstants
 
 object MC {
 
@@ -29,7 +29,7 @@ object MC {
 	fun clickSlot(
 		containerId: Int,
 		slot: Int,
-		button: Int = GLFW.GLFW_MOUSE_BUTTON_LEFT,
+		button: Int = InputConstants.MOUSE_BUTTON_LEFT,
 		input: ContainerInput = ContainerInput.PICKUP
 	) {
 		gameMode?.handleContainerInput(

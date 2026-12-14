@@ -3,7 +3,7 @@ package net.wapic.wpcmod.render;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.blaze3d.vertex.VertexFormat;
+import com.mojang.renderpearl.api.vertex.VertexFormat;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.wapic.wpcmod.mixin.accessors.BufferBuilderAccessor;
@@ -173,6 +173,12 @@ public class DirectVertexConsumer implements VertexConsumer {
 	@Override
 	public VertexConsumer setUv2(int u, int v) {
 		return setUv1(u, v);
+	}
+
+	@Override
+	public VertexConsumer setUv3(float u, float v) {
+		//TODO: no idea what to do with this, it just wanted it
+		return this;
 	}
 
 	@Override

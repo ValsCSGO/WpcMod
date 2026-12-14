@@ -12,6 +12,10 @@ class Shortcut {
 
 	@Expose
 	private var keyCode: Int
+
+	@Expose
+	private var isMouse: Boolean
+
 	private var boundKey: InputConstants.Key
 
 	private var timesPressed: Int = 0
@@ -22,13 +26,16 @@ class Shortcut {
 		this.keyCode = key.value
 
 		this.boundKey = key
+		this.isMouse = key.type == InputConstants.Type.MOUSE
+
 		KEYS_BY_ID.add(this)
-		KEY_TO_BINDINGS[key.value] = this
+		KEY_TO_BINDINGS[key] = this
 	}
 
 	fun setBoundKey(key: InputConstants.Key) {
 		this.keyCode = key.value
 		this.boundKey = key
+		this.isMouse = key.type == InputConstants.Type.MOUSE
 	}
 
 	fun wasPressed(): Boolean {
@@ -61,36 +68,36 @@ class Shortcut {
 	}
 
 	fun addToMap() {
-		if (this.keyCode in 0..7) {
+		if (this.isMouse) {
 			this.boundKey = InputConstants.Type.MOUSE.getOrCreate(this.keyCode)
 		} else {
-			this.boundKey = InputConstants.Type.KEYSYM.getOrCreate(this.keyCode)
+			this.boundKey = InputConstants.Type.KEYBOARD.getOrCreate(this.keyCode)
 		}
 		KEYS_BY_ID.add(this)
-		KEY_TO_BINDINGS[this.keyCode] = this
+		KEY_TO_BINDINGS[this.boundKey] = this
 	}
 
 	companion object {
 
 		private val KEYS_BY_ID: MutableList<Shortcut> = mutableListOf()
-		private val KEY_TO_BINDINGS: MutableMap<Int, Shortcut> = Maps.newHashMap<Int, Shortcut>()
+		private val KEY_TO_BINDINGS: MutableMap<InputConstants.Key, Shortcut> = Maps.newHashMap<InputConstants.Key, Shortcut>()
 
 		fun updateKeysByCode() {
 			KEY_TO_BINDINGS.clear()
 
 			for (shortCut in KEYS_BY_ID) {
-				KEY_TO_BINDINGS[shortCut.keyCode] = shortCut
+				KEY_TO_BINDINGS[shortCut.boundKey] = shortCut
 			}
 		}
 
 		fun onKeyPressed(key: InputConstants.Key) {
-			KEY_TO_BINDINGS[key.value]?.let {
+			KEY_TO_BINDINGS[key]?.let {
 				it.timesPressed++
 			}
 		}
 
 		fun setKeyPressed(key: InputConstants.Key, pressed: Boolean) {
-			KEY_TO_BINDINGS[key.value]?.let {
+			KEY_TO_BINDINGS[key]?.let {
 				it.isPressed = pressed
 			}
 		}

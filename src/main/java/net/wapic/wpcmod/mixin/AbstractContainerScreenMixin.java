@@ -32,8 +32,8 @@ public abstract class AbstractContainerScreenMixin {
 	}
 
 	@Inject(at = @At("HEAD"), method = "slotClicked", cancellable = true)
-	private void mouseClicked(Slot slot, int slotId, int buttonNum, ContainerInput containerInput, CallbackInfo ci) {
-		GuiEvents.SLOT_CLICKED.invoker().onSlotClick(slot, slotId, buttonNum, containerInput, ci);
+	private void mouseClicked(Slot slot, int slotId, MouseButtonEvent event, ContainerInput containerInput, CallbackInfo ci) {
+		GuiEvents.SLOT_CLICKED.invoker().onSlotClick(slot, slotId, event.button(), containerInput, ci);
 	}
 
 	@Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)

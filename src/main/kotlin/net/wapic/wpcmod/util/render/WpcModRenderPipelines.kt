@@ -1,13 +1,12 @@
 package net.wapic.wpcmod.util.render
 
-import com.mojang.blaze3d.PrimitiveTopology
-import com.mojang.blaze3d.pipeline.BlendFunction
-import com.mojang.blaze3d.pipeline.ColorTargetState
-import com.mojang.blaze3d.pipeline.RenderPipeline
 import com.mojang.blaze3d.vertex.DefaultVertexFormat
+import com.mojang.renderpearl.api.pipeline.BlendFunction
+import com.mojang.renderpearl.api.pipeline.ColorTargetState
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology
+import com.mojang.renderpearl.api.pipeline.RenderPipeline
 import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.client.renderer.rendertype.LayeringTransform
-import net.minecraft.client.renderer.rendertype.OutputTarget
 import net.minecraft.client.renderer.rendertype.RenderSetup
 import net.minecraft.client.renderer.rendertype.RenderType
 import net.wapic.wpcmod.WpcMod
@@ -18,6 +17,7 @@ object WpcModRenderPipelines {
 	val LINES: RenderPipeline = RenderPipelines.register(
 		RenderPipeline.builder(RenderPipelines.LINES_SNIPPET)
 			.withLocation(WpcMod.Identifier("pipeline/wpcmod_lines"))
+			.withColorTargetState(ColorTargetState.DEFAULT)
 			.withDepthStencilState(Optional.empty())
 			.build()
 	)
@@ -26,7 +26,6 @@ object WpcModRenderPipelines {
 		"wpcmod_lines",
 		RenderSetup.builder(LINES)
 			.setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
-			.setOutputTarget(OutputTarget.OUTLINE_TARGET)
 			.createRenderSetup()
 	)
 
@@ -48,7 +47,6 @@ object WpcModRenderPipelines {
 		RenderSetup.builder(QUADS)
 			.sortOnUpload()
 			.setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
-			.setOutputTarget(OutputTarget.MAIN_TARGET)
 			.createRenderSetup()
 	)
 

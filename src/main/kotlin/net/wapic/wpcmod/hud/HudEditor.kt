@@ -9,7 +9,7 @@ import net.minecraft.util.CommonColors
 import net.wapic.wpcmod.WpcMod
 import net.wapic.wpcmod.util.MC
 import net.wapic.wpcmod.util.render.gui.fillWithOutline
-import org.lwjgl.glfw.GLFW
+import com.mojang.blaze3d.platform.InputConstants
 import java.awt.Point
 import kotlin.math.abs
 
@@ -61,12 +61,12 @@ class HudEditor : Screen {
 			offsetX = click.x - it.getAbsoluteX()
 			offsetY = click.y - it.getAbsoluteY()
 
-			if (click.button() == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+			if (click.button() == InputConstants.MOUSE_BUTTON_LEFT) {
 				isDragging = true
 				return@also
 			}
 
-			if (click.button() == GLFW.GLFW_MOUSE_BUTTON_RIGHT && it.canScale) {
+			if (click.button() == InputConstants.MOUSE_BUTTON_RIGHT && it.canScale) {
 				oppositeCorner = getOppositeCorner(click.x, click.y, it.getAbsoluteX(), it.getAbsoluteY(), it.getEffectiveWidth(), it.getEffectiveHeight())
 				scalePerDistance = it.scale / oppositeCorner.distance(click.x, click.y)
 				isScaling = true

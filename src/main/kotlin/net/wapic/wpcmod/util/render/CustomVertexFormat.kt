@@ -1,8 +1,8 @@
 package net.wapic.wpcmod.util.render
 
-import com.mojang.blaze3d.GpuFormat
 import com.mojang.blaze3d.vertex.DefaultVertexFormat
-import com.mojang.blaze3d.vertex.VertexFormat
+import com.mojang.renderpearl.api.GpuFormat
+import com.mojang.renderpearl.api.vertex.VertexFormat
 
 object CustomVertexFormat {
 	val ROUNDED_RECTANGLE = VertexFormat.builder(0)

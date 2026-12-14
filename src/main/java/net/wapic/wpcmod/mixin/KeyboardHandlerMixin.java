@@ -23,10 +23,10 @@ public class KeyboardHandlerMixin {
 	private void onKey(long handle, int action, KeyEvent event, CallbackInfo ci) {
 		if (this.minecraft.gui.screen() == null) {
 			if (action == 0) {
-				Shortcut.Companion.setKeyPressed(InputConstants.Type.KEYSYM.getOrCreate(event.key()), false);
+				Shortcut.Companion.setKeyPressed(InputConstants.Type.KEYBOARD.getOrCreate(event.key()), false);
 			} else {
-				Shortcut.Companion.setKeyPressed(InputConstants.Type.KEYSYM.getOrCreate(event.key()), true);
-				Shortcut.Companion.onKeyPressed(InputConstants.Type.KEYSYM.getOrCreate(event.key()));
+				Shortcut.Companion.setKeyPressed(InputConstants.Type.KEYBOARD.getOrCreate(event.key()), true);
+				Shortcut.Companion.onKeyPressed(InputConstants.Type.KEYBOARD.getOrCreate(event.key()));
 			}
 		}
 	}

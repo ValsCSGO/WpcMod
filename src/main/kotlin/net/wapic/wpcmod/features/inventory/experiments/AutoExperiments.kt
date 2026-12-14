@@ -13,7 +13,7 @@ import net.wapic.wpcmod.util.Island
 import net.wapic.wpcmod.util.MC
 import net.wapic.wpcmod.util.RunOnStartup
 import net.wapic.wpcmod.util.Utils
-import org.lwjgl.glfw.GLFW
+import com.mojang.blaze3d.platform.InputConstants
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo
 
 object AutoExperiments {
@@ -120,7 +120,7 @@ object AutoExperiments {
 				MC.clickSlot(
 					it.containerId,
 					chronomatronOrder[clicks],
-					GLFW.GLFW_MOUSE_BUTTON_MIDDLE,
+					InputConstants.MOUSE_BUTTON_MIDDLE,
 					ContainerInput.CLONE
 				)
 				lastClickTime = System.currentTimeMillis()
@@ -146,7 +146,7 @@ object AutoExperiments {
 		if (inventory.getItem(49).item == Items.CLOCK && ultrasequencerOrder.contains(clicks) && System.currentTimeMillis() - lastClickTime > config.clickDelay) {
 			handledScreen?.let {
 				ultrasequencerOrder[clicks]?.let { slot ->
-					MC.clickSlot(it.containerId, slot, GLFW.GLFW_MOUSE_BUTTON_MIDDLE, ContainerInput.CLONE)
+					MC.clickSlot(it.containerId, slot, InputConstants.MOUSE_BUTTON_MIDDLE, ContainerInput.CLONE)
 				}
 				lastClickTime = System.currentTimeMillis()
 				clicks++

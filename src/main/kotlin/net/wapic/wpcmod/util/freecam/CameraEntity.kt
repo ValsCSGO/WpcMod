@@ -5,6 +5,7 @@ import net.minecraft.client.Minecraft
 import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.client.multiplayer.ClientPacketListener
 import net.minecraft.client.multiplayer.chat.ChatAbilities
+import net.minecraft.client.player.ItemActivation
 import net.minecraft.client.player.LocalPlayer
 import net.minecraft.stats.StatsCounter
 import net.minecraft.util.Mth
@@ -20,8 +21,9 @@ class CameraEntity(
 	world: ClientLevel,
 	netHandler: ClientPacketListener,
 	statHandler: StatsCounter,
-	recipeBook: ClientRecipeBook
-) : LocalPlayer(mc, world, netHandler, statHandler, recipeBook, Input.EMPTY, false, ChatAbilities.NO_RESTRICTIONS) {
+	recipeBook: ClientRecipeBook,
+	itemActivation: ItemActivation
+) : LocalPlayer(mc, world, netHandler, statHandler, recipeBook, Input.EMPTY, false, ChatAbilities.NO_RESTRICTIONS, itemActivation) {
 	var flySpeed = 10f
 
 	override fun isSpectator(): Boolean {
@@ -85,7 +87,7 @@ class CameraEntity(
 					it.deltaMovement = Vec3.ZERO
 				}
 
-				val cam = CameraEntity(mc, mc.level!!, it.connection, it.stats, it.recipeBook)
+				val cam = CameraEntity(mc, mc.level!!, it.connection, it.stats, it.recipeBook, it.itemActivation())
 				cam.noPhysics = true
 				cam.copyPosition(it)
 				cam.deltaMovement = Vec3.ZERO

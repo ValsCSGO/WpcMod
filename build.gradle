@@ -74,7 +74,7 @@ dependencies {
     localRuntime("maven.modrinth:modmenu:${project.modmenu_version}")
     localRuntime("maven.modrinth:hypixel-mod-api:${project.hypixel_mod_api_version}")
     localRuntime("maven.modrinth:sodium:${project.sodium_version}-fabric")
-    localRuntime("maven.modrinth:sodium-extra:${project.sodium_version}+fabric")
+    localRuntime("maven.modrinth:sodium-extra:${project.sodium_extra_version}")
     localRuntime("maven.modrinth:immediatelyfast:${project.immediatelyfast_version}")
     localRuntime("maven.modrinth:no-chat-reports:${project.no_chat_reports_version}")
     localRuntime("maven.modrinth:betterf3:${project.betterf3_version}")

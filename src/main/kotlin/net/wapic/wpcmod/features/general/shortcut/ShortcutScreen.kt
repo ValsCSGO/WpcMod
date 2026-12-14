@@ -67,7 +67,7 @@ class ShortcutScreen(val parent: Screen?) : Screen(MC.instance, MC.font, Compone
 
 	override fun keyPressed(input: KeyEvent): Boolean {
 		if (this.selectedShortcut != null) {
-			if (input.input() == 256) {
+			if (input.input() == InputConstants.KEY_ESCAPE) {
 				this.selectedShortcut?.setBoundKey(InputConstants.UNKNOWN)
 			} else {
 				this.selectedShortcut?.setBoundKey(InputConstants.getKey(input))

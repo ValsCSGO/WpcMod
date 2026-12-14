@@ -62,13 +62,6 @@ public class LocalPlayerMixin extends AbstractClientPlayer {
 		}
 	}
 
-	@Inject(method = "swing", at = @At("HEAD"), cancellable = true)
-	private void freecam_disableSwing(CallbackInfo ci) {
-		if (Freecam.Companion.isEnabled()) {
-			ci.cancel();
-		}
-	}
-
 	@Inject(at = @At("HEAD"), method = "clientSideCloseContainer")
 	public void onCloseScreen(CallbackInfo ci) {
 		GuiEvents.CLOSE.invoker().onClose();
