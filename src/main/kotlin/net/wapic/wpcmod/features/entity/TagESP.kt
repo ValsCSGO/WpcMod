@@ -47,7 +47,8 @@ object TagESP : EspFeature() {
 		val plainTextName = entity.plainTextName.lowercase(Locale.ENGLISH)
 
 		if (displayName in tagList || plainTextName in tagList) return true
-		if (entity is ItemEntity && entity.item.customName?.string in tagList) return true
+		if (entity is ItemEntity && entity.item.customName?.string?.lowercase(Locale.ENGLISH) in tagList) return true
+
 		if (entity !is ArmorStand) {
 			return entity.getNearbyArmorStands().firstOrNull { e -> tagList.any { e.name.string.contains(it, true) } } != null
 		}
