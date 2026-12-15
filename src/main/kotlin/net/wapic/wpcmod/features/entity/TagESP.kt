@@ -5,6 +5,7 @@ import com.mojang.brigadier.context.CommandContext
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.decoration.ArmorStand
+import net.minecraft.world.entity.item.ItemEntity
 import net.wapic.wpcmod.WpcMod
 import net.wapic.wpcmod.util.ChatUtils
 import net.wapic.wpcmod.util.RunOnStartup
@@ -46,6 +47,7 @@ object TagESP : EspFeature() {
 		val plainTextName = entity.plainTextName.lowercase(Locale.ENGLISH)
 
 		if (displayName in tagList || plainTextName in tagList) return true
+		if (entity is ItemEntity && entity.item.customName?.string in tagList) return true
 		if (entity !is ArmorStand) {
 			return entity.getNearbyArmorStands().firstOrNull { e -> tagList.any { e.name.string.contains(it, true) } } != null
 		}
