@@ -2,12 +2,19 @@ package net.wapic.wpcmod.features.slayer
 
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.screens.Screen
+import net.minecraft.client.gui.screens.inventory.ContainerScreen
 import net.minecraft.network.chat.Component
 import net.minecraft.util.CommonColors
+import net.minecraft.world.inventory.ChestMenu
+import net.minecraft.world.item.Items
 import net.wapic.wpcmod.WpcMod
+import net.wapic.wpcmod.events.GuiEvents
 import net.wapic.wpcmod.hud.SimpleHudElement
 import net.wapic.wpcmod.util.RunOnStartup
 import net.wapic.wpcmod.util.MC
+import net.wapic.wpcmod.util.lore
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo
 
 object GummyBearTimer : SimpleHudElement("Gummy Bear Timer", 110, 11) {
 
@@ -19,9 +26,13 @@ object GummyBearTimer : SimpleHudElement("Gummy Bear Timer", 110, 11) {
 
 	private var endTime: Long = -1
 
+	private var handledScreen: ChestMenu? = null
+
 	@RunOnStartup
 	fun init() {
 		ClientReceiveMessageEvents.GAME.register(::onMessageReceived)
+		GuiEvents.OPEN.register(::onScreenInit)
+		GuiEvents.RENDER.register(::onScreenRender)
 	}
 
 	private fun onMessageReceived(message: Component, actionBar: Boolean) {
@@ -31,6 +42,34 @@ object GummyBearTimer : SimpleHudElement("Gummy Bear Timer", 110, 11) {
 				endTime = System.currentTimeMillis() + GUMMY_BEAR_LENGTH
 			else
 				endTime += GUMMY_BEAR_LENGTH
+		}
+	}
+
+	fun onScreenInit(screen: Screen) {
+		if (!isEnabled) return
+		if (screen.title.string != "Active Effects") return
+
+		handledScreen = (screen as? ContainerScreen)?.menu
+	}
+
+	private fun onScreenRender(
+		screen: Screen,
+		drawContext: GuiGraphicsExtractor,
+		mouseX: Int,
+		mouseY: Int,
+		deltaTicks: Float,
+		cir: CallbackInfo
+	) {
+		if (!isEnabled && endTime > 0) return
+
+		handledScreen?.container?.takeIf { it.containerSize >= 54 }?.let {
+			it.withIndex().forEach { (i, stack) ->
+				if (i in 9..44 && stack.item == Items.POTION && stack.customName?.string?.contains("Smoldering Polarization") == true) {
+					val remaining = stack.lore.find { line -> line.string.startsWith("Remaining: ") }?.string?.replace("Remaining: ", "") ?: return
+					val seconds = convertTimeToSeconds(remaining)
+					endTime = System.currentTimeMillis() + seconds*1000
+				}
+			}
 		}
 	}
 
@@ -58,5 +97,17 @@ object GummyBearTimer : SimpleHudElement("Gummy Bear Timer", 110, 11) {
 		val minutes = (seconds % 3600) / 60
 		val remainingSeconds = seconds % 60
 		return String.format("%02d:%02d:%02d", hours, minutes, remainingSeconds)
+	}
+
+	fun convertTimeToSeconds(time: String): Int {
+		var multiplier = 1
+
+		return time.split(":")
+			.reversed()
+			.sumOf {
+				val seconds = it.toInt() * multiplier
+				multiplier *= 60
+				seconds
+			}
 	}
 }
