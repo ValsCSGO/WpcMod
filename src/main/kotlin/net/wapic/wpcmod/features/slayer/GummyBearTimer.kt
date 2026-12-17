@@ -46,9 +46,7 @@ object GummyBearTimer : SimpleHudElement("Gummy Bear Timer", 110, 11) {
 	}
 
 	fun onScreenInit(screen: Screen) {
-		if (!isEnabled) return
-		if (screen.title.string != "Active Effects") return
-
+		if (!isEnabled && screen.title.string != "Active Effects") return
 		handledScreen = (screen as? ContainerScreen)?.menu
 	}
 
@@ -60,7 +58,7 @@ object GummyBearTimer : SimpleHudElement("Gummy Bear Timer", 110, 11) {
 		deltaTicks: Float,
 		cir: CallbackInfo
 	) {
-		if (!isEnabled && endTime > 0) return
+		if (!isEnabled && screen.title.string != "Active Effects") return
 
 		handledScreen?.container?.takeIf { it.containerSize >= 54 }?.let {
 			it.withIndex().forEach { (i, stack) ->
